@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dynamic Profile Card</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 40px;
+    }
+    #profileCard {
+      width: 320px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 2px solid black;
+      border-radius: 10px;
+    }
+    .active-status {
+      background-color: lightgreen;
+    }
+    button {
+      padding: 8px 14px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="profileCard">
+    <img id="profileImage" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile Image">
+    <h2 id="profileName">Liya Nangu</h2>
+    <p id="profileRole">Software Developer</p>
+    <p id="profileBio">Passionate about coding and learning new technologies.</p>
+
+    <button id="updateNameBtn">Update Name</button>
+    <button id="updateRoleBtn">Update Role</button>
+    <button id="toggleStatusBtn">Toggle Active Status</button>
+    <button id="changeImageBtn">Change Image</button>
+  </div>
+
+  <script>
+    const profileCard = document.getElementById("profileCard");
+    const profileImage = document.getElementById("profileImage");
+    const profileName = document.getElementById("profileName");
+    const profileRole = document.getElementById("profileRole");
+
+    document.getElementById("updateNameBtn").addEventListener("click", function() {
+      const newName = prompt("Enter a new name:");
+      if (newName) {
+        profileName.textContent = newName;
+      }
+    });
+
+    document.getElementById("updateRoleBtn").addEventListener("click", function() {
+      const newRole = prompt("Enter a new role:");
+      if (newRole) {
+        profileRole.textContent = newRole;
+      }
+    });
+
+    document.getElementById("toggleStatusBtn").addEventListener("click", function() {
+      profileCard.classList.toggle("active-status");
+    });
+
+    document.getElementById("changeImageBtn").addEventListener("click", function() {
+      const newImageUrl = prompt("Enter a new image URL:");
+      if (newImageUrl) {
+        profileImage.src = newImageUrl;
+      }
+    });
+  </script>
+
+</body>
+</html>
